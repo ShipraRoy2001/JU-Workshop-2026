@@ -60,13 +60,13 @@ function moveTree() {
     // When the tree is out of the screen
     // reset the tree position to the right again
     if (treePosition < -40) {
-      treePosition = 600;
+      treePosition = 200;
 
       // Set random tree height in between 50px-70px after 200 score
       if (score > 200) {
         const randomHeight = Math.floor(Math.random() * 20) + 50;
         tree.style.height = randomHeight + "px";
-        tree.style.width = 48 * (randomHeight / 100) + "px";
+        tree.style.width = 40 * (randomHeight / 100) + "px";
       }
       else {
         tree.style.height = "50px";
@@ -91,15 +91,15 @@ function startRunAnimation() {
   runIntervalId = setInterval(() => {
     if (gameOver) return;
 
-    runFrame = runFrame === 1 ? 2 : 1;
-    if (runFrame === 1) {
+    runFrame = runFrame === 1? 5 : 1;
+    if (runFrame === 5) {
       dino.classList.add("run1");
       dino.classList.remove("run2");
     } else {
       dino.classList.add("run2");
       dino.classList.remove("run1");
     }
-  }, 120);
+  }, 100);
 }
 
 // Stops dino run frames
@@ -118,9 +118,9 @@ function scrollGround() {
   setInterval(() => {
     if (gameOver) return;
 
-    groundOffset -= runSpeed;
+    groundOffset-=runSpeed;
     game.style.backgroundPosition = groundOffset + "px bottom";
-  }, 20);
+  }, 100);
 }
 
 scrollGround();
@@ -203,9 +203,9 @@ function startScore() {
   scoreIntervalId = setInterval(() => {
     if (gameOver) return;
 
-    score += 1;
+    score +=10;
     updateScoreDisplay();
-  }, 100); // 0.1 seconds = 100ms
+  }, 250); // 0.1 seconds = 100ms
 }
 
 function stopScore() {
